@@ -1,21 +1,23 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Dashboard } from "@/components/Dashboard";
-import { ProjectsSection } from "@/components/ProjectsSection";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { TrabajoTrayectoria } from "@/components/TrabajoTrayectoria";
+import { Contacto, Credenciales, Pie, QueHago } from "@/components/Secciones";
 
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#contenido">
+        Saltar al contenido
+      </a>
       <Nav />
-      <main className="flex-1">
+      <main id="contenido" tabIndex={-1}>
         <Hero />
-        <Dashboard />
-        <ProjectsSection />
-        <Contact />
+        <QueHago />
+        <TrabajoTrayectoria />
+        <Credenciales />
+        <Contacto />
       </main>
-      <Footer />
+      <Pie />
     </>
   );
 }

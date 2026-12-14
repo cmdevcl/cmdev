@@ -2,40 +2,59 @@
 
 import { useEffect, useState } from "react";
 
+const esOscuro = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [oscuro, setOscuro] = useState(false);
 
   useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme");
-    setTheme(current === "dark" ? "dark" : "light");
+    const sync = () => setOscuro(esOscuro());
+    sync();
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
-  function toggle() {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    setTheme(next);
+  function cambiar() {
+    const nuevo = esOscuro() ? "light" : "dark";
+    document.documentElement.dataset.theme = nuevo;
+    try {
+      localStorage.setItem("theme", nuevo);
+    } catch {}
+    setOscuro(nuevo === "dark");
   }
 
   return (
     <button
-      onClick={toggle}
-      aria-label="Cambiar tema"
-      className="flex h-9 w-9 items-center justify-center rounded-full border transition-colors"
-      style={{ borderColor: "var(--border)", background: "var(--surface)" }}
+      type="button"
+      className="icono"
+      onClick={cambiar}
+      aria-label={oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
     >
-      {theme === "dark" ? "☀️" : "🌙"}
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor" />
+      </svg>
     </button>
   );
 }
 
-/** Script inline para fijar el tema antes del primer paint y evitar flash. Se inyecta en layout.tsx. */
+/**
+ * Script en línea que corre antes del primer pintado: aplica el tema guardado
+ * (si no hay, manda la preferencia del sistema) y marca si la portada animará.
+ */
 export const themeInitScript = `
 (function () {
+  var d = document.documentElement;
   try {
-    var saved = localStorage.getItem('theme');
-    var theme = saved || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  } catch (e) {}
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim-inicio');
   } catch (e) {}
 })();
 `;

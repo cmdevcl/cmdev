@@ -22,7 +22,9 @@ Portafolio y CV web de Carlos Muñoz Carrasco (Senior Data Consultant), para rec
 
 - Merge a `main` despliega a GitHub Pages (`.github/workflows/deploy.yml`): no integres sin pedido explícito.
 - `legacy/` es la versión HTML anterior, solo referencia; no se edita.
-- Estilo: Tailwind 4 vía PostCSS, tema claro y oscuro por `ThemeToggle`.
+- Estilo: CSS propio en `src/app/globals.css` (dirección "Informe": una sola familia, Instrument Sans con eje de ancho, y un solo acento naranja); Tailwind 4 vía PostCSS solo aporta el reset. Sin `light-dark()` ni `backdrop-filter` en CSS: Lightning CSS los reescribe o descarta. Tema: sigue al sistema y `ThemeToggle` lo fija en `data-theme`.
+- Prohibido en el diseño: glows, auras, vidrio esmerilado, degradados morados, cifras o porcentajes inventados y el teléfono.
+- En Windows, el export deja `out/cv/__next.cv/__PAGE__.txt` y un servidor local da 404 al prefetch de `/cv`; en CI (Linux) sale bien. No es un error del sitio.
 - Variables: ninguna requerida hoy. Si aparece una, va en `.env.example`; los valores viven en `%USERPROFILE%\Secretos\personal\cmdev\<entorno>.env` y llegan al repo solo como `.env.local`. No los leas.
 
 <!-- BEGIN:nextjs-agent-rules -->

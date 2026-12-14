@@ -2,7 +2,7 @@
 
 ## En curso
 
-- Rediseño "Informe" en la rama `feat/rediseno-informe` (14-12-2026): portada que convierte el CV en un informe, filtros cruzados por industria y tecnología, contenido al día con el CV del 14-12 y sin teléfono. Verificado en local (typecheck, lint, build, capturas a 390 y 1440 px en claro y oscuro, interacción). Falta la revisión de Carlos y su pedido para integrar.
+- Nada en curso. El rediseño "Informe" se publicó el 14-12-2026 (PR #6): portada que convierte el CV en un informe, filtros cruzados por industria y tecnología, contenido al día con el CV del 14-12 y sin teléfono.
 
 ## Pendientes
 
